@@ -6,8 +6,8 @@
 
 **Build a clash-free timetable from the Ahmedabad University course directory in seconds.**
 
-Import the AURIS Excel export, pick your courses, and let the scheduler find every
-combination of sections that fits — ranked so the best week comes first.
+Import the AURIS Excel export, pick your courses, and compare up to 200 clash-free
+combinations of sections, ranked by how they fit your week.
 
 [**🚀 Open the live app**](https://course-scheduler-eight.vercel.app/) &nbsp;·&nbsp;
 [How to use](#-how-to-use) &nbsp;·&nbsp;
@@ -31,7 +31,7 @@ combination of sections that fits — ranked so the best week comes first.
 | | |
 |---|---|
 | 📥 **One-click AURIS import** | Upload the Course Directory export (`.xlsx`, `.xls` or `.csv`). Courses, sections, faculty, credits, schools and **class timings** are read automatically — old and new AURIS formats both work. |
-| ⚡ **Clash-free schedule generator** | Finds every valid combination of sections (up to 200) and ranks them: fewer days on campus, later starts, smaller gaps and an even spread come first. |
+| ⚡ **Clash-free schedule generator** | Ranks the first 200 valid combinations it finds (or all of them if there are fewer): fewer days on campus, later starts, smaller gaps and an even spread come first. |
 | 🗓️ **Half-term aware** | Courses that run only part of the term (e.g. *4 Jan – 19 Feb*) keep their dates, so two half-term courses in the same weekly slot are **not** counted as a clash. |
 | 📌 **Pin sections** | Lock the section you want and the generator builds everything else around it. |
 | 🔴 **Clash map** | If nothing fits, see exactly which classes overlap and where. |
@@ -166,7 +166,7 @@ A slot without `dates` runs for the whole term.
 A backtracking search tries one section per course and drops any branch where two slots overlap — *same day, overlapping time **and** overlapping dates*. Pinned sections are the only option for their course; your preferred section is tried first.
 
 **3. Rank**
-Each valid schedule gets a score:
+The search stops after 200 valid schedules. The generator scores those results and shows the highest-scoring one first:
 
 | Rule | Points |
 |---|---|
